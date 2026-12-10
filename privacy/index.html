@@ -114,7 +114,7 @@
       </div>
     </header>
 
-    <p class="updated">Last updated: October 15, 2026</p>
+    <p class="updated">Last updated: December 10, 2026</p>
 
     <p>Pocketd is a budgeting app built to be <strong>local-first and private by design</strong>. Your budget lives on your phone. It leaves your phone only when you turn on a feature that needs to, and then it goes only to the server or service you chose. This policy explains exactly when that happens.</p>
 
@@ -129,7 +129,7 @@
 
     <h2>Tracking and analytics</h2>
     <p>Pocketd does <strong>not</strong> track you across apps or websites. It contains no analytics, advertising, crash-reporting or other third-party SDKs that collect data, and it doesn't use cookies or advertising identifiers. In App Store terms: <strong>Data Not Collected</strong> by the developer, and no data is used to track you.</p>
-    <p>To be clear about what that label means: when you choose to connect Pocketd to a server or service (your own sync server, an AI model, a web search provider), the app sends data there because you asked it to. What happens to it there is up to whoever runs that server or service, which may be you. Each case is described below.</p>
+    <p>To be clear about what that label means: when you choose to connect Pocketd to a server or service (your own sync server, an AI model, a web search provider), the app sends data there because you asked it to, and, for an AI service run by someone else, only after the app has shown you what it would send and to whom and you've allowed it. What happens to it there is up to whoever runs that server or service, which may be you. Each case is described below.</p>
 
     <h2>Optional features that use the network</h2>
     <p>Every one of these is off until you turn it on, and each one talks only to the address you entered or the service you picked.</p>
@@ -146,22 +146,56 @@
     </ul>
     <p>Sync data never goes to the developer or to any third party, unless you host your server with one.</p>
 
-    <h3>Pocket Watcher (optional AI assistant)</h3>
-    <p>Pocket Watcher is off until you connect it to an AI model (in Pocket Watcher: the ⋯ menu → Model settings). You choose where the model runs:</p>
+    <h3>Pocket Watcher (optional AI assistant) and third-party AI services</h3>
+    <p>Pocket Watcher is an optional assistant that answers questions about your budget using an AI model. It's off until you connect it to a model (in Pocket Watcher: the ⋯ menu → Model settings), and everything else in Pocketd works without it. You choose where the model runs:</p>
     <ul>
-      <li><strong>A model server on your own computer or network</strong>, such as llama.cpp, Ollama or LM Studio. Nothing leaves the machines you control.</li>
-      <li><strong>A cloud AI service, using your own API key</strong>, such as OpenAI, Anthropic, Google Gemini, OpenRouter, Groq or Mistral. That provider receives what Pocket Watcher sends and handles it under its own privacy policy and terms, which you should read. You have the account with them, not us.</li>
-    </ul>
-    <p>When you ask Pocket Watcher something, it sends your question, plus the budget details it needs to answer (for example accounts, balances, envelopes, transactions, bills and goals), plus any earlier chats you attached with "Use as context", to the model you configured. Your API key is stored in your device's secure storage (Keychain / Keystore) and is sent only to the service address you entered.</p>
-    <p>Your chats are saved on your device. If you sync, they're also saved on your own sync server. You can delete a chat at any time.</p>
-    <p>The same model is used, only when you start them, by:</p>
-    <ul>
-      <li><strong>Money check-in</strong>: guided mode, "Rewrite with Pocket Watcher", and writing the slide wording. The model receives a summary of the numbers in the check-in.</li>
-      <li><strong>Bank statement import from PDFs and photos</strong>: each statement page is sent to the model to be read, as text for PDFs that have text, or as an image for scanned PDFs and photos. CSV, OFX and QFX statement files are read on your device and never sent to a model.</li>
+      <li><strong>A model on your own phone, computer or network</strong>, such as llama.cpp, Ollama or LM Studio at a local address (for example <code>192.168.1.20</code>, a <code>.local</code> name, or a Tailscale address). Your data stays on machines you control, and no third party receives it.</li>
+      <li><strong>A third-party AI service, using your own account and API key</strong>: OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, Groq or Mistral, or any other address you type in. That company receives what Pocket Watcher sends, as described below.</li>
     </ul>
 
+    <h3>Pocketd asks you before sharing anything with an AI service</h3>
+    <p>Before Pocket Watcher sends anything to an AI service outside your phone and your own network, the app shows a screen that says <strong>who will receive your data</strong> (the company's name and its web address, with a link to its privacy policy), <strong>what will be sent and when</strong>, and what that company says it does with API data. Nothing is sent unless you tap <strong>Allow</strong>. If you tap <strong>Don't allow</strong>, nothing is sent and the rest of the app keeps working. You're asked when you save the service in Model settings, and again before anything is sent if you haven't allowed it.</p>
+    <ul>
+      <li>Your permission covers that one service address. If you point Pocket Watcher at a different service, you're asked again.</li>
+      <li>You can withdraw it at any time: Pocket Watcher → Model settings → <strong>Stop sharing</strong>. After that, nothing more is sent until you allow it again.</li>
+      <li>Your permission, and when you gave it, is stored only on your phone.</li>
+    </ul>
+
+    <h3>What Pocket Watcher sends, and how it gets it</h3>
+    <p>Pocket Watcher reads this from the budget stored on your phone at the moment you use one of its features. It never sends anything in the background. The data goes from your phone directly to the service you chose, over an encrypted (HTTPS) connection for every service Pocketd names. It never passes through the developer.</p>
+    <ul>
+      <li><strong>What you ask:</strong> your messages to Pocket Watcher, typed or spoken (as text), and the earlier messages in that chat.</li>
+      <li><strong>The budget details it needs to answer</strong>, which it looks up as it works: your accounts (names, types and balances), debts (names, balances, interest rates and minimum payments), net worth, monthly income, bills and this month's budget and spending totals, and your Forecast plans, projects and deals. It doesn't receive your individual transactions.</li>
+      <li><strong>Earlier chats you attach</strong> with "Use as context", and only those.</li>
+      <li><strong>Money check-in</strong>, when you use its Pocket Watcher features (guided mode, Ask, "Rewrite with Pocket Watcher", writing the slide wording): a summary of the check-in's numbers, the names of the envelopes, accounts, goals, projects and plans in it, and the names you entered for who the check-in is for and who presents it.</li>
+      <li><strong>Bank statements from PDFs and photos</strong>, when you import one: each page, as text for PDFs that have text, or as an image for scanned PDFs and photos, including whatever the bank printed on it, such as your name, address and account number. CSV, OFX and QFX statement files are read on your phone and never sent to a model.</li>
+    </ul>
+    <p>Pocket Watcher never sends your app lock PIN, your sync server password or member token, or your API keys for other services. Your model API key is stored in your phone's secure storage (iOS Keychain / Android Keystore) and is sent only to the service it belongs to, to sign your requests.</p>
+
+    <h3>What it's used for</h3>
+    <p>Only to do what you asked at that moment: answer your question, write or reword the money check-in's slides and narration, or read the statement you're importing. Pocketd doesn't use this data for advertising, analytics, profiling or any other purpose, doesn't sell it, and the developer never receives it. Pocket Watcher's answers and your chats are saved on your phone (and on your own sync server if you sync), and you can delete a chat at any time.</p>
+
+    <h3>Who receives it, and how they protect it</h3>
+    <p>If you allow a third-party AI service, that company receives the data above through <strong>your own account</strong> with it, under the privacy policy and API terms you agreed to when you created your key. Each is a separate company from Pocketd. Here is what each service Pocketd names says about data sent through its API:</p>
+    <ul>
+      <li><strong>OpenAI</strong> (api.openai.com): doesn't use API data to train its models unless you opt in, and keeps it for up to 30 days to monitor for abuse. <a href="https://openai.com/policies/privacy-policy/">Privacy policy</a></li>
+      <li><strong>Anthropic</strong> (api.anthropic.com): its commercial terms say it doesn't train its models on what you send through the API. <a href="https://www.anthropic.com/legal/privacy">Privacy policy</a></li>
+      <li><strong>Groq</strong> (api.groq.com): says it doesn't train models on customer data, and keeps inputs at most 30 days, for reliability and abuse checks. <a href="https://groq.com/privacy-policy/">Privacy policy</a></li>
+      <li><strong>Google Gemini</strong> (generativelanguage.googleapis.com): with billing turned on for your key, Google doesn't use what you send to improve its products. <strong>On a free key it may, and people at Google may read it.</strong> <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a></li>
+      <li><strong>Mistral</strong> (api.mistral.ai): <strong>on its free plan it may train its models on what you send</strong> unless you turn that off in the privacy settings of its console; paid plans are opted out. <a href="https://mistral.ai/terms#privacy-policy">Privacy policy</a></li>
+      <li><strong>OpenRouter</strong> (openrouter.ai): passes your request on to the company that runs the model you pick, under that company's terms. Its privacy settings let you leave out providers that train on what you send. <a href="https://openrouter.ai/privacy">Privacy policy</a></li>
+    </ul>
+    <p>OpenAI, Anthropic and Groq protect API data at least as well as this policy does by default: they don't use it to train models, don't sell it, and keep it only briefly. Google Gemini and Mistral do the same <strong>only</strong> on a paid key (or, for Mistral, with training turned off). Pocketd tells you this on the permission screen before you allow either one, and we recommend a paid key, or a model you run yourself, for your budget. For an address you type in that isn't one of these, whoever runs that server decides what happens to the data. The permission screen says so, and you should check their privacy policy before you allow it.</p>
+    <p>These companies' terms can change. What they do with data they receive is governed by their own policies, linked above, not by this one.</p>
+
     <h3>Web search for Pocket Watcher</h3>
-    <p>Off by default. If you turn on "allow internet" in Pocket Watcher's model settings, the model can search the web and open web pages to answer a question. The search query, which the model writes from your question, goes to the search provider you chose: <strong>DuckDuckGo</strong> (no key), or <strong>Brave Search</strong> or <strong>Tavily</strong> with your own API key, each under its own privacy policy. Web pages are fetched directly from your phone, or through a page-fetching server you run yourself if you enter its address. Search API keys are stored only on your device.</p>
+    <p>Off by default. Turning on "Allow internet" in Pocket Watcher shows what it sends and to whom first, and you can turn it off at any time. When it's on, the model can search the web and open web pages to answer a question. The search, which the model writes from your question (so it can include what you asked about), goes to the search provider you chose: <strong>DuckDuckGo</strong> (no key), or <strong>Brave Search</strong> or <strong>Tavily</strong> with your own API key, each under its own privacy policy. Web pages are fetched directly from your phone, or through a page-fetching server you run yourself if you enter its address. Search API keys are stored only on your device.</p>
+
+    <h3>Precious metal prices</h3>
+    <p>Off until you add gold, silver, platinum or palladium to an account. While your budget holds any, your phone asks <strong>gold-api.com</strong> for the spot price of those metals (at most every 15 minutes while the app is open, or when you tap refresh). Only the metal's code (for example <code>XAG</code> for silver) is sent, plus what any web request carries, such as your IP address. How much you hold and which accounts it's in never leave your phone, except to your own sync server if you sync. The prices are kept on your device.</p>
+
+    <h3>401(k) fund prices</h3>
+    <p>Off until you give a fund in a 401(k) a ticker symbol. While one has a ticker, your phone asks <strong>Yahoo Finance</strong> (query1.finance.yahoo.com) for that fund's daily prices since your last statement (at most every 2 hours while the app is open, or when you tap refresh). Only the ticker (for example <code>VFIAX</code>) and the dates are sent, plus what any web request carries, such as your IP address. What you hold, what you contribute, your pay and your employer's match never leave your phone, except to your own sync server if you sync. The prices are kept on your device. A fund without a ticker uses the return you type in, and nothing is sent for it.</p>
 
     <h3>Voice</h3>
     <ul>
@@ -201,7 +235,7 @@
     <ul>
       <li><strong>On your phone</strong>: delete items in the app, or uninstall Pocketd to remove everything. Uninstalling without an export or a sync server means the data is gone for good.</li>
       <li><strong>On your sync server</strong>: delete the server's data volume. On a shared budget, other members keep their own copies on their phones.</li>
-      <li><strong>With a cloud AI or search provider</strong>: what they keep, and for how long, is set by their own policies. Check their settings or contact them.</li>
+      <li><strong>With a cloud AI or search provider</strong>: what they keep, and for how long, is set by their own policies (see "Who receives it, and how they protect it" above). Check their settings or contact them. To stop sending more, use Stop sharing in Pocket Watcher → Model settings, or turn off Allow internet.</li>
     </ul>
     <p>We hold no copy of your data, and there is no account for us to delete.</p>
 
