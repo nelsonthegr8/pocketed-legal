@@ -114,7 +114,7 @@
       </div>
     </header>
 
-    <p class="updated">Last updated: December 10, 2026</p>
+    <p class="updated">Last updated: December 12, 2026</p>
 
     <p>Pocketd is a budgeting app built to be <strong>local-first and private by design</strong>. Your budget lives on your phone. It leaves your phone only when you turn on a feature that needs to, and then it goes only to the server or service you chose. This policy explains exactly when that happens.</p>
 
@@ -150,8 +150,9 @@
     <p>Pocket Watcher is an optional assistant that answers questions about your budget using an AI model. It's off until you connect it to a model (in Pocket Watcher: the ⋯ menu → Model settings), and everything else in Pocketd works without it. You choose where the model runs:</p>
     <ul>
       <li><strong>A model on your own phone, computer or network</strong>, such as llama.cpp, Ollama or LM Studio at a local address (for example <code>192.168.1.20</code>, a <code>.local</code> name, or a Tailscale address). Your data stays on machines you control, and no third party receives it.</li>
-      <li><strong>A third-party AI service, using your own account and API key</strong>: OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, Groq or Mistral, or any other address you type in. That company receives what Pocket Watcher sends, as described below.</li>
+      <li><strong>A third-party AI service, using your own account and API key</strong> (Android only): OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, Groq or Mistral, or any other address you type in. That company receives what Pocket Watcher sends, as described below.</li>
     </ul>
+    <p>On iPhone and iPad, Pocket Watcher only connects to a model on your own phone, computer or network, and never sends an API key, so no third-party AI service receives your data there. The same goes for the optional speech server, and web searches go to DuckDuckGo. The sections below about third-party AI services apply to Android.</p>
 
     <h3>Pocketd asks you before sharing anything with an AI service</h3>
     <p>Before Pocket Watcher sends anything to an AI service outside your phone and your own network, the app shows a screen that says <strong>who will receive your data</strong> (the company's name and its web address, with a link to its privacy policy), <strong>what will be sent and when</strong>, and what that company says it does with API data. Nothing is sent unless you tap <strong>Allow</strong>. If you tap <strong>Don't allow</strong>, nothing is sent and the rest of the app keeps working. You're asked when you save the service in Model settings, and again before anything is sent if you haven't allowed it.</p>
